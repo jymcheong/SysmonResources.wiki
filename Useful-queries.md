@@ -3,13 +3,13 @@ I like OrientDB because it uses SQL & it is quite fast for event insertion. Anot
 
 Analytics is all about asking question & (dis)proving based on evidence in the form of data & observations (rather than ego). So let's start with some basics...
 
-# Which Process is the ROOT node?
+# Which is the ROOT (ProcessCreate) node?
 
 `
 traverse out('ParentOf') from (select from processcreate where ParentImage = 'System' order by id desc limit 1)
 `
 
-The id field is the "inserted" unix timestamp long (number). 
+The id field is the "inserted" unix timestamp long (number). ProcessCreate is an important event, many of the other event-types are related to it.
 
 The inner statement basically means give me ONE processcreate event that has ParentImage = 'System'. The outer statement uses [TRAVERSE](https://www.orientdb.com/docs/last/sql/SQL-Traverse.html) out of the relationship class 'ParentOf'. _Note that property (field) names & values are case-sensitive._   
 
@@ -30,3 +30,11 @@ select from processaccessedfrom where out IN (select from processcreate)
 `
 
 OrientDB edges are bi-directional; vertices & edges are classes. So in this case, I am looking ProcessCreate objects with out-going ProcessAccessedFrom edges.
+
+# Which Processes are accessing another Process(es)?
+
+`
+select expand(bothE()) from processaccess where in().size() > 0 AND out().size() > 0
+`
+
+bothE() means both in & out edges with respective size > 0. Expand function will retrieve the various properties for graph engine to display.
