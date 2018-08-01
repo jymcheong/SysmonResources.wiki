@@ -12,3 +12,13 @@ traverse out('ParentOf') from (select from processcreate where ParentImage = 'Sy
 The id field is the "inserted" unix timestamp long (number). 
 
 The inner statement basically means give me ONE processcreate event that has ParentImage = 'System'. The outer statement uses [TRAVERSE](https://www.orientdb.com/docs/last/sql/SQL-Traverse.html) out of the relationship class 'ParentOf'. _Note that property (field) names & values are case-sensitive._   
+
+# Which is the Parent Process of...
+
+`
+select from parentof where in IN (select from processcreate Where Image.toLowerCase() containstext 'notepad.exe')
+`
+
+No it is not a typo, the first "in" refers to the @rids of ProcessCreate vertices. This query basically finds the parent of 'notepad.exe', which usually should be 'explorer.exe'. It would be strange if the parent is something else. 
+
+Unlike standard SQL, it is ok to omit * in OrientDB SQL.
