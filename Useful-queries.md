@@ -38,3 +38,5 @@ select expand(bothE()) from processaccess where in().size() > 0 AND out().size()
 `
 
 bothE() means both in & out edges with respective size > 0. Expand function will retrieve the various properties for graph engine to display.
+
+This query is also applicable to CreateRemoteThread vertex class, CreatedThread & RemoteThreadFor edge classes. ie. [ProcessCreate1]-CreatedThread->[CreateRemoteThread]-RemoteThreadFor->[ProcessCreate2]
