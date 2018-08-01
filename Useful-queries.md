@@ -22,3 +22,11 @@ select from parentof where in IN (select from processcreate Where Image.toLowerC
 No it is not a typo, the first "in" refers to the @rids of ProcessCreate vertices. This query basically finds the parent of 'notepad.exe', which usually should be 'explorer.exe'. It would be strange if the parent is something else. 
 
 Unlike standard SQL, it is ok to omit * in OrientDB SQL.
+
+# Generalize to any Edge class
+
+`
+select from processaccessedfrom where out IN (select from processcreate)
+`
+
+OrientDB edges are bi-directional; vertices & edges are classes. So in this case, I am looking ProcessCreate objects with out-going ProcessAccessedFrom edges.
