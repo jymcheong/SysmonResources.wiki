@@ -12,10 +12,10 @@ You collected a bunch of Sysmon events in your whatever backend. Staring rows & 
 
 You have some infra, scripting & SQL skills, you want to explore Cyber/Info-sec. Or you are a tech-savvy owner but can't afford a SIEM/MSSP-subscription. Go ahead & extend this code-base.
 
-I had the luxury of evaluating several genres of "cyber-security" products. We all know what it means when they say "Cyber-security is a booming business"; it means those who "have & have-not". All these products are expensive even to large enterprises.
+I had the luxury of evaluating several genres of "cyber-security" products. We all know what it means when they say "Cyber-security is a booming business"; it means those who "have & have-not". All these products are costly even for large enterprises.
 
 Open-sourcing is a good way to let small/medium businesses to adopt better practices without the need to rob a bank, or resort to ransomware/bitcoin-miners.
 
 ## Student (forever)
 
-You watched a couple of Metasploit Youtube & managed to popped some shells. You are curious, what's going on within that Windows... What happens when we do a "process migration"? How does it look like when you reflectively inject a DLL? What do they mean by "fileless" malware? 
+You watched a couple of Metasploit Youtube & managed to pop some shells. You are curious; What happens when we do a "process migration"? How does it look like when you reflectively inject a DLL? What do they mean by "fileless" malware? 
