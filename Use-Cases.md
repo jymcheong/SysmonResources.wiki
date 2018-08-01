@@ -6,11 +6,15 @@ You want to know what goes on within Windows but not go down to the level of for
 
 ## SOC-engineering / Blue-teaming 
 
-You collected a bunch of Sysmon events in your whatever backend but staring rows & rows of events is never a good idea. Perhaps forward some of the events to SysmonViz to make sense of the collected events.
+You collected a bunch of Sysmon events in your whatever backend. Staring rows & rows of events is never a good idea. Perhaps forward some of the events to SysmonViz to make sense of the collected events.
 
 ## SME/B Sys-admin
 
 You have some infra, scripting & SQL skills, you want to explore Cyber/Info-sec. Or you are a tech-savvy owner but can't afford a SIEM/MSSP-subscription. Go ahead & extend this code-base.
+
+I had the luxury of evaluating several genres of "cyber-security" products. We all know what it means when they say "Cyber-security is a booming business"; it means those who "have & have-not". All these products are expensive even to large enterprises.
+
+Open-sourcing is a good way to let small/medium businesses to adopt better practices without the need to rob a bank, or resort to ransomware/bitcoin-miners.
 
 ## Student (forever)
 
