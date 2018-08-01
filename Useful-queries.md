@@ -5,9 +5,7 @@ Analytics is all about asking question & (dis)proving based on evidence in the f
 
 # Which is the ROOT (ProcessCreate) node?
 
-`
-traverse out('ParentOf') from (select from processcreate where ParentImage = 'System' order by id desc limit 1)
-`
+`traverse out('ParentOf') from (select from processcreate where ParentImage = 'System' order by id desc limit 1)`
 
 The id field is the "inserted" unix timestamp long (number). ProcessCreate is an important event, many of the other event-types are related to it.
 
@@ -15,9 +13,7 @@ The inner statement basically means give me ONE processcreate event that has Par
 
 # Which is the Parent Process of...
 
-`
-select from parentof where in IN (select from processcreate Where Image.toLowerCase() containstext 'notepad.exe')
-`
+`select from parentof where in IN (select from processcreate Where Image.toLowerCase() containstext 'notepad.exe')`
 
 No it is not a typo, the first "in" refers to the @rids of ProcessCreate vertices. This query basically finds the parent of 'notepad.exe', which usually should be 'explorer.exe'. It would be strange if the parent is something else. 
 
@@ -25,17 +21,13 @@ Unlike standard SQL, it is ok to omit * in OrientDB SQL.
 
 # Generalize to any Edge class
 
-`
-select from processaccessedfrom where out IN (select from processcreate)
-`
+`select from processaccessedfrom where out IN (select from processcreate)`
 
 OrientDB edges are bi-directional; vertices & edges are classes. So in this case, I am looking ProcessCreate objects with out-going ProcessAccessedFrom edges.
 
 # Which Processes are accessing another Process(es)?
 
-`
-select expand(bothE()) from processaccess where in().size() > 0 AND out().size() > 0
-`
+`select expand(bothE()) from processaccess where in().size() > 0 AND out().size() > 0`
 
 bothE() means both in & out edges with respective size > 0. Expand function will retrieve the various properties for graph engine to display.
 
